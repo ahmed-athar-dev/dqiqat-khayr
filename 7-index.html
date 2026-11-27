@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>دقيقة خير</title>
+<meta name="description" content="مسبحة، دروس قصيرة، بطاقات دعاء، وعمل خير كل يوم. دقيقة وحدة تكفي.">
+<meta name="theme-color" content="#73a89a">
+<meta property="og:title" content="دقيقة خير">
+<meta property="og:description" content="مسبحة، دروس قصيرة، بطاقات دعاء، وعمل خير كل يوم.">
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--ink:#251f21;--ink2:#585254;--line:#eae9ea;--sand:#f4efec;--teal:#4f8a7a;--tealbg:#73a89a}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif;line-height:1.7}
+main{max-width:560px;margin:0 auto;padding:20px 20px 48px}
+h1{font-size:32px;margin:6px 0 2px;font-weight:500}
+h2{font-size:21px;margin:24px 0 10px;font-weight:500}
+p{margin:6px 0}
+.intro,.muted{color:var(--ink2)}
+nav{display:flex;gap:6px;margin:14px 0 6px;border-bottom:1px solid var(--line);overflow-x:auto}
+nav a{flex:1 0 auto;text-align:center;padding:10px 12px;min-height:44px;color:var(--ink2);text-decoration:none;white-space:nowrap}
+nav a[aria-current=page]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--teal);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip,.btn{font:inherit;font-size:15px;padding:8px 14px;min-height:44px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.chip[aria-pressed=true],.btn.primary{background:var(--tealbg);border-color:var(--tealbg);color:#fff}
+#tap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;min-height:260px;margin:10px 0 8px;padding:24px 16px;border:1px solid var(--line);border-radius:24px;background:var(--sand);color:var(--ink);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none}
+#tap:active{background:#ece6e2}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+#phrase{font-size:24px;text-align:center}
+#num{font-size:88px;line-height:1.1;font-weight:600;color:var(--teal);font-variant-numeric:tabular-nums}
+.bar{width:70%;height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:0;background:var(--tealbg);transition:width .12s}
+.row{padding:14px 0;border-top:1px solid var(--line)}
+.row b{display:block}
+.quote{font-size:20px;line-height:2;background:var(--sand);border-radius:12px;padding:14px 16px;margin:12px 0}
+.src{color:var(--ink2);font-size:14px}
+label{display:block;margin:12px 0 4px;font-weight:600}
+input[type=text]{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;min-height:44px}
+canvas{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;margin:12px 0}
+.deed{font-size:22px;line-height:1.8;background:var(--sand);border-radius:12px;padding:18px 16px;margin:12px 0;text-align:center}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+footer{color:var(--ink2);font-size:14px;margin-top:32px;border-top:1px solid var(--line);padding-top:14px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>دقيقة خير</h1>
+<p class="intro">دقيقة وحدة تكفي: سبّح، تعلّم شيئًا قصيرًا، أرسل دعوة لمن تحب، أو اعمل خيرًا اليوم.</p>
+<nav aria-label="الأقسام">
+ <a href="#/tasbih" data-t="tasbih">المسبحة</a>
+ <a href="#/learn" data-t="learn">دقيقة علم</a>
+ <a href="#/card" data-t="card">بطاقة دعاء</a>
+ <a href="#/deed" data-t="deed">خير اليوم</a>
+</nav>
+
+<section id="v-tasbih">
+ <div class="chips" id="chips" role="group" aria-label="اختر الذكر"></div>
+ <button type="button" id="tap"><span id="phrase"></span><span id="num">0</span><span id="of" class="muted"></span><span class="bar" aria-hidden="true"><i id="fill"></i></span></button>
+ <p id="stats" class="muted" role="status"></p>
+ <button type="button" class="btn" id="reset">تصفير هذا الذكر</button>
+</section>
+
+<section id="v-learn" hidden></section>
+
+<section id="v-card" hidden>
+ <h2>بطاقة دعاء</h2>
+ <p class="muted">اكتب اسمًا واختر دعاء، وأرسل البطاقة لمن تحب. الاسم يبقى على جهازك ولا يُرسل لأي موقع.</p>
+ <label for="to">إلى (اختياري)</label><input type="text" id="to" maxlength="40">
+ <label for="from">من (اختياري)</label><input type="text" id="from" maxlength="40">
+ <label>اختر الدعاء</label>
+ <div class="chips" id="duas" role="group" aria-label="الدعاء"></div>
+ <canvas id="cv" width="1080" height="1350" aria-label="معاينة البطاقة"></canvas>
+ <div class="actions">
+  <button type="button" class="btn primary" id="share">مشاركة البطاقة</button>
+  <a class="btn" id="dl" download="dua-card.png" href="#">حفظ الصورة</a>
+ </div>
+ <p class="src" id="cardmsg" role="status"></p>
+</section>
+
+<section id="v-deed" hidden>
+ <h2>خير اليوم</h2>
+ <p class="muted">اقتراح بسيط لليوم. تعمله وتضغط «تم» وهذا يبقى بينك وبين نفسك، لا يُنشر ولا يُحصى.</p>
+ <div class="deed" id="deedtxt"></div>
+ <div class="actions">
+  <button type="button" class="btn primary" id="deeddone">تم</button>
+  <button type="button" class="btn" id="deednext">اقتراح آخر</button>
+ </div>
+ <p class="src" id="deedmsg" role="status"></p>
+</section>
+
+<footer>بدون تسجيل ولا إعلانات. المسبحة واختياراتك تُحفظ على جهازك في هذا المتصفح فقط، ولا تُرسل لأي جهة. نصوص الأحاديث منقولة من كتب الحديث المذكورة، والأجر بيد الله وحده.<br><span id="offline"></span></footer>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var KEY='dqiqa.v2',S={cur:'subhan',c:{},deed:{},pick:0,dua:0,to:'',from:''},memoryOnly=false;
+try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);if(o)for(var k in o)S[k]=o[k]}}catch(e){memoryOnly=true}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){memoryOnly=true}}
+
+/* ---------- tasbih ---------- */
+var A=[{id:'subhan',t:'سبحان الله',n:33},{id:'hamd',t:'الحمد لله',n:33},{id:'akbar',t:'الله أكبر',n:33},{id:'tahleel',t:'لا إله إلا الله',n:100},{id:'istighfar',t:'أستغفر الله',n:100},{id:'salat',t:'اللهم صلِّ وسلِّم على نبينا محمد',n:100},{id:'tasbeeh',t:'سبحان الله وبحمده، سبحان الله العظيم',n:100}];
+var confirmReset=false;
+function cur(){return A.filter(function(a){return a.id===S.cur})[0]||A[0]}
+function chips(){var h=$('chips');h.innerHTML='';A.forEach(function(a){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=a.t;b.setAttribute('aria-pressed',a.id===S.cur);b.onclick=function(){S.cur=a.id;confirmReset=false;save();chips();rt()};h.appendChild(b)})}
+function rt(){var a=cur(),n=S.c[a.id]||0,r=n%a.n,full=(r===0&&n>0),tot=0;for(var k in S.c)tot+=S.c[k];
+ $('phrase').textContent=a.t;$('num').textContent=full?a.n:r;$('of').textContent='من '+a.n;$('fill').style.width=(full?100:Math.round(r/a.n*100))+'%';
+ var rd=Math.floor(n/a.n);
+ $('stats').textContent=(rd>0?'أكملت '+rd+(rd===1?' دورة':' دورات')+' من هذا الذكر. ':'')+'المجموع لهذا الذكر: '+n+'. مجموع كل الأذكار: '+tot+'.'+(memoryOnly?' تنبيه: المتصفح يمنع الحفظ، فسيُمسح العدّاد عند إغلاق الصفحة.':'');
+ $('reset').textContent=confirmReset?'اضغط مرة ثانية لتصفير هذا الذكر':'تصفير هذا الذكر'}
+$('tap').onclick=function(){var a=cur();S.c[a.id]=(S.c[a.id]||0)+1;confirmReset=false;save();rt();if(navigator.vibrate){try{navigator.vibrate(S.c[a.id]%a.n===0?[40,40,40]:8)}catch(e){}}};
+$('reset').onclick=function(){if(!confirmReset){confirmReset=true;rt();return}S.c[cur().id]=0;confirmReset=false;save();rt()};
+
+/* ---------- learn ---------- */
+var L=[
+ {t:'الذكر بعد الصلاة',q:'من سبّح الله في دبر كل صلاة ثلاثًا وثلاثين، وحمد الله ثلاثًا وثلاثين، وكبّر الله ثلاثًا وثلاثين، فتلك تسعة وتسعون، وقال تمام المائة: لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، غُفرت خطاياه وإن كانت مثل زبد البحر.',s:'رواه مسلم (597)',a:'بعد صلاتك القادمة: سبّح 33، احمد 33، كبّر 33 من المسبحة هنا.'},
+ {t:'كلمتان خفيفتان',q:'كلمتان خفيفتان على اللسان، ثقيلتان في الميزان، حبيبتان إلى الرحمن: سبحان الله وبحمده، سبحان الله العظيم.',s:'رواه مسلم (2694)',a:'قلها 10 مرات الآن، وهي موجودة في المسبحة.'},
+ {t:'سيد الاستغفار',q:'اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك عليّ، وأبوء لك بذنبي، فاغفر لي، فإنه لا يغفر الذنوب إلا أنت.',s:'رواه البخاري (6306)',a:'اقرأه مرة بتمهّل وبفهم المعنى، فهو اعتراف ودعاء.'},
+ {t:'الكلمة الطيبة',q:'والكلمة الطيبة صدقة.',s:'متفق عليه',a:'قل اليوم كلمة طيبة لشخص واحد على الأقل.'},
+ {t:'الدالّ على الخير',q:'من دلّ على خير فله مثل أجر فاعله.',s:'رواه مسلم (1893)',a:'علّم أحدًا شيئًا نافعًا أو دلّه على خير تعرفه.'}
+];
+function learn(i){var v=$('v-learn');
+ function shareBtn(u){return '<button type="button" class="btn" data-share="'+u+'">مشاركة رابط هذا الدرس</button>'}
+ if(!i){var h='<h2>دقيقة علم</h2><p class="muted">درس قصير، تقرأه في دقيقة، وله رابط خاص تشاركه.</p>';
+  L.forEach(function(x,n){h+='<div class="row"><b>'+(n+1)+'. '+x.t+'</b><a class="btn" href="#/learn/'+(n+1)+'">افتح الدرس</a></div>'});v.innerHTML=h;return}
+ var x=L[i-1];if(!x){learn(0);return}
+ v.innerHTML='<h2>'+x.t+'</h2><div class="quote">'+x.q+'</div><p class="src">'+x.s+'</p><p><b>طبّق اليوم:</b> '+x.a+'</p><div class="actions">'+(i<L.length?'<a class="btn primary" href="#/learn/'+(i+1)+'">الدرس التالي</a>':'')+'<a class="btn" href="#/learn">كل الدروس</a>'+shareBtn(location.href)+'</div><p class="src" id="lmsg" role="status"></p>';
+ var b=v.querySelector('[data-share]');if(b)b.onclick=function(){shareLink(location.href,'دقيقة خير: '+x.t,$('lmsg'))}}
+function shareLink(u,t,msg){if(navigator.share){navigator.share({title:t,url:u}).catch(function(){})}else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){msg.textContent='تم نسخ الرابط.'},function(){msg.textContent='انسخ الرابط من شريط العنوان.'})}else{msg.textContent='انسخ الرابط من شريط العنوان.'}}
+
+/* ---------- dua card ---------- */
+var D=['ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار','اللهم اشفِ كل مريض وعافِ كل مبتلى','اللهم بارك لك وبارك عليك','جزاك الله خيرًا','اللهم اجعل لنا من كل همّ فرجًا ومن كل ضيق مخرجًا','اللهم ارزقنا الصبر والطمأنينة'];
+var Dsrc=['(البقرة 201)','','','','',''];
+function duas(){var h=$('duas');h.innerHTML='';D.forEach(function(d,i){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=d.length>26?d.slice(0,24)+'…':d;b.setAttribute('aria-pressed',i===S.dua);b.onclick=function(){S.dua=i;save();duas();draw()};h.appendChild(b)})}
+function wrap(c,text,max){var w=text.split(' '),ls=[],l='';w.forEach(function(x){var t=l?l+' '+x:x;if(c.measureText(t).width>max&&l){ls.push(l);l=x}else l=t});if(l)ls.push(l);return ls}
+function draw(){var cv=$('cv'),c=cv.getContext('2d'),W=1080,H=1350;
+ c.fillStyle='#f4efec';c.fillRect(0,0,W,H);c.fillStyle='#fff';c.fillRect(60,60,W-120,H-120);
+ c.strokeStyle='#73a89a';c.lineWidth=6;c.strokeRect(90,90,W-180,H-180);
+ c.direction='rtl';c.textAlign='center';c.fillStyle='#251f21';
+ var ff='"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif';
+ c.font='500 54px '+ff;c.fillStyle='#4f8a7a';c.fillText('دعوة خير',W/2,220);
+ var y=360;c.fillStyle='#251f21';
+ if(S.to){c.font='600 56px '+ff;c.fillText('إلى: '+S.to,W/2,y);y+=120}
+ c.font='500 66px '+ff;var ls=wrap(c,D[S.dua],W-300);
+ var total=ls.length*110;var start=Math.max(y+40,(H-total)/2+60);
+ ls.forEach(function(l,i){c.fillText(l,W/2,start+i*110)});
+ var by=start+ls.length*110+30;
+ if(Dsrc[S.dua]){c.font='400 40px '+ff;c.fillStyle='#585254';c.fillText(Dsrc[S.dua],W/2,by);by+=90}
+ if(S.from){c.font='600 52px '+ff;c.fillStyle='#251f21';c.fillText('من: '+S.from,W/2,Math.max(by+40,H-330))}
+ c.font='400 40px '+ff;c.fillStyle='#585254';c.fillText('دقيقة خير',W/2,H-200);
+ c.font='400 30px '+ff;c.fillText(location.host+location.pathname.replace(/index\.html$/,''),W/2,H-150);
+ try{$('dl').href=cv.toDataURL('image/png')}catch(e){}}
+$('to').oninput=function(){S.to=this.value.trim();save();draw()};
+$('from').oninput=function(){S.from=this.value.trim();save();draw()};
+$('share').onclick=function(){var m=$('cardmsg');m.textContent='';
+ $('cv').toBlob(function(b){if(!b){m.textContent='تعذّر إنشاء الصورة. استخدم «حفظ الصورة».';return}
+  var f;try{f=new File([b],'dua-card.png',{type:'image/png'})}catch(e){}
+  if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'دقيقة خير'}).catch(function(){})}
+  else{m.textContent='المشاركة المباشرة غير متاحة في هذا المتصفح. اضغط «حفظ الصورة» ثم أرسلها.'}},'image/png')};
+
+/* ---------- daily deed ---------- */
+var G=['اتصل بقريب أو صديق لم تكلمه من فترة واسأل عنه.','قل كلمة طيبة لشخص من أهل بيتك.','ساعد أحدًا في شيء صغير دون أن يطلب منك.','تصدّق بما تقدر عليه، ولو كان قليلًا.','اعتذر من شخص أخطأت في حقه، أو سامح من أخطأ في حقك.','ادعُ بالخير لثلاثة أشخاص بأسمائهم.','تعلّم آية أو دعاءً جديدًا وراجعه مرتين.','رتّب مكانًا في البيت أو اغسل شيئًا يريح أهلك.','اسقِ أحدًا ماء أو اصنع له شايًا.','تبسّم في وجه كل من تقابله اليوم.','أرسل لشخص رسالة تشجيع صادقة.','أصلح أو أعِد شيئًا استعرته.','اجلس مع كبير في السن واسمع منه.','أخبر شخصًا بشيء نافع تعلّمته.'];
+function dayKey(){var d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function dayIdx(){var d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000)}
+function deed(){var k=dayKey(),idx=(dayIdx()+(S.pick||0))%G.length;
+ $('deedtxt').textContent=G[idx];var done=S.deed[k]===idx;
+ $('deeddone').textContent=done?'تم ✓':'تم';$('deeddone').disabled=done;
+ var n=0;for(var d in S.deed)n++;$('deedmsg').textContent='عدد الأيام التي أنجزت فيها خيرًا على هذا الجهاز: '+n+'. لا يراه أحد غيرك.'+(memoryOnly?' (المتصفح يمنع الحفظ.)':'')}
+$('deeddone').onclick=function(){S.deed[dayKey()]=(dayIdx()+(S.pick||0))%G.length;save();deed()};
+$('deednext').onclick=function(){S.pick=(S.pick||0)+1;save();deed()};
+
+/* ---------- routing ---------- */
+function route(){var h=location.hash.replace(/^#\/?/,'').split('/'),t=h[0]||'tasbih';
+ if(['tasbih','learn','card','deed'].indexOf(t)<0)t='tasbih';
+ ['tasbih','learn','card','deed'].forEach(function(x){$('v-'+x).hidden=x!==t});
+ var as=document.querySelectorAll('nav a');for(var i=0;i<as.length;i++){if(as[i].getAttribute('data-t')===t)as[i].setAttribute('aria-current','page');else as[i].removeAttribute('aria-current')}
+ if(t==='learn')learn(parseInt(h[1],10)||0);if(t==='card')draw();if(t==='deed')deed()}
+window.addEventListener('hashchange',route);
+$('to').value=S.to||'';$('from').value=S.from||'';
+chips();rt();duas();route();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
+})();
+</script>
+</body>
+</html>
