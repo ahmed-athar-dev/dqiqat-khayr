@@ -1,0 +1,16 @@
+{
+ "name": "دقيقة خير — منصتك اليومية للذكر والتعلم والخير",
+ "short_name": "دقيقة خير",
+ "description": "مسبحة ذكية، أذكار يومية، آية اليوم، بنك أدعية، دقيقة علم، وخير اليوم. مجاني ويحفظ بياناتك على جهازك.",
+ "lang": "ar",
+ "dir": "rtl",
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#fbf6ea",
+ "theme_color": "#0f5b4a",
+ "icons": [
+  {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+  {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}
+ ]
+}
