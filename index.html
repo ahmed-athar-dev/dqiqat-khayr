@@ -156,7 +156,7 @@ function draw(){var cv=$('cv'),c=cv.getContext('2d'),W=1080,H=1350;
  if(Dsrc[S.dua]){c.font='400 40px '+ff;c.fillStyle='#585254';c.fillText(Dsrc[S.dua],W/2,by);by+=90}
  if(S.from){c.font='600 52px '+ff;c.fillStyle='#251f21';c.fillText('من: '+S.from,W/2,Math.max(by+40,H-330))}
  c.font='400 40px '+ff;c.fillStyle='#585254';c.fillText('دقيقة خير',W/2,H-200);
- c.font='400 30px '+ff;c.fillText(location.host+location.pathname.replace(/index\.html$/,''),W/2,H-150);
+ c.font='400 30px '+ff;c.direction='ltr';c.fillText(location.host+location.pathname.replace(/index\.html$/,''),W/2,H-150);c.direction='rtl';
  try{$('dl').href=cv.toDataURL('image/png')}catch(e){}}
 $('to').oninput=function(){S.to=this.value.trim();save();draw()};
 $('from').oninput=function(){S.from=this.value.trim();save();draw()};
