@@ -1,4 +1,4 @@
-var CACHE='dqiqat-v3-0';
+var CACHE='dqiqat-v3-1';
 var ASSETS=['./','index.html','data.js','manifest.json','icon-192.png','icon-512.png'];
 self.addEventListener('install',function(e){
  e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(ASSETS)}).then(function(){return self.skipWaiting()}));
@@ -11,12 +11,12 @@ self.addEventListener('activate',function(e){
 self.addEventListener('fetch',function(e){
  if(e.request.method!=='GET')return;
  e.respondWith(caches.match(e.request).then(function(hit){
-  if(hit)return hit;
-  return fetch(e.request).then(function(r){
+  var net=fetch(e.request).then(function(r){
    if(r&&r.ok&&new URL(e.request.url).origin===location.origin){
     var cl=r.clone();caches.open(CACHE).then(function(c){c.put(e.request,cl)});
    }
    return r;
-  }).catch(function(){return caches.match('index.html')});
+  }).catch(function(){return hit||caches.match('index.html')});
+  return hit||net;
  }));
 });
