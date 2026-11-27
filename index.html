@@ -4,50 +4,54 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>دقيقة خير</title>
-<meta name="description" content="مسبحة، دروس قصيرة، بطاقات دعاء، وعمل خير كل يوم. دقيقة وحدة تكفي.">
-<meta name="theme-color" content="#73a89a">
+<meta name="description" content="مسبحة، دروس قصيرة (ديني وعملي)، بطاقات دعاء، وعمل خير كل يوم. دقيقة وحدة تكفي.">
+<meta name="theme-color" content="#0f5b4a">
 <meta property="og:title" content="دقيقة خير">
-<meta property="og:description" content="مسبحة، دروس قصيرة، بطاقات دعاء، وعمل خير كل يوم.">
+<meta property="og:description" content="مسبحة، دروس قصيرة (ديني وعملي)، بطاقات دعاء، وعمل خير كل يوم.">
 <link rel="manifest" href="manifest.json">
 <style>
-:root{--ink:#251f21;--ink2:#585254;--line:#eae9ea;--sand:#f4efec;--teal:#4f8a7a;--tealbg:#73a89a}
+:root{--ink:#1d2b26;--ink2:#56645e;--line:#e6dcc3;--cream:#fbf6ea;--paper:#fffdf7;--em:#0f5b4a;--em2:#0b4538;--gold:#b8923a;--goldl:#e9d9a8}
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif;line-height:1.7}
-main{max-width:560px;margin:0 auto;padding:20px 20px 48px}
-h1{font-size:32px;margin:6px 0 2px;font-weight:500}
-h2{font-size:21px;margin:24px 0 10px;font-weight:500}
+body{margin:0;color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",system-ui,sans-serif;line-height:1.7;background-color:var(--cream);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23b8923a' stroke-opacity='.16' stroke-width='1'%3E%3Cpath d='M28 4l7 17 17 7-17 7-7 17-7-17-17-7 17-7z'/%3E%3Ccircle cx='28' cy='28' r='3'/%3E%3C/g%3E%3C/svg%3E")}
+header{background:var(--em);background-image:linear-gradient(160deg,var(--em) 0%,var(--em2) 100%);color:var(--cream);padding:26px 20px 22px;border-bottom:4px solid var(--gold);text-align:center}
+header h1{margin:0;font-size:36px;font-weight:600;letter-spacing:0}
+header p{margin:6px auto 0;max-width:460px;color:var(--goldl)}
+main{max-width:560px;margin:0 auto;padding:6px 18px 48px}
+h2{font-size:21px;margin:22px 0 10px;font-weight:600;color:var(--em)}
 p{margin:6px 0}
-.intro,.muted{color:var(--ink2)}
-nav{display:flex;gap:6px;margin:14px 0 6px;border-bottom:1px solid var(--line);overflow-x:auto}
-nav a{flex:1 0 auto;text-align:center;padding:10px 12px;min-height:44px;color:var(--ink2);text-decoration:none;white-space:nowrap}
-nav a[aria-current=page]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--teal);font-weight:600}
+.muted{color:var(--ink2)}
+nav{display:flex;gap:4px;margin:14px 0 8px;overflow-x:auto;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:4px}
+nav a{flex:1 0 auto;text-align:center;padding:10px 12px;min-height:44px;color:var(--ink2);text-decoration:none;white-space:nowrap;border-radius:9px}
+nav a[aria-current=page]{background:var(--em);color:var(--cream);font-weight:600}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.chip,.btn{font:inherit;font-size:15px;padding:8px 14px;min-height:44px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
-.chip[aria-pressed=true],.btn.primary{background:var(--tealbg);border-color:var(--tealbg);color:#fff}
-#tap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;min-height:260px;margin:10px 0 8px;padding:24px 16px;border:1px solid var(--line);border-radius:24px;background:var(--sand);color:var(--ink);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none}
-#tap:active{background:#ece6e2}
-:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.chip,.btn{font:inherit;font-size:15px;padding:8px 14px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.chip[aria-pressed=true]{background:var(--em);border-color:var(--em);color:var(--cream)}
+.btn.primary{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:600}
+#tap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;min-height:270px;margin:10px 0 8px;padding:24px 16px;border:3px solid var(--gold);border-radius:28px;background:radial-gradient(circle at 50% 35%,#13745e 0%,var(--em) 55%,var(--em2) 100%);color:var(--cream);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;box-shadow:0 6px 18px rgba(15,91,74,.25)}
+#tap:active{filter:brightness(1.12)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #phrase{font-size:24px;text-align:center}
-#num{font-size:88px;line-height:1.1;font-weight:600;color:var(--teal);font-variant-numeric:tabular-nums}
-.bar{width:70%;height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:8px}
-.bar i{display:block;height:100%;width:0;background:var(--tealbg);transition:width .12s}
+#num{font-size:88px;line-height:1.1;font-weight:600;color:var(--goldl);font-variant-numeric:tabular-nums}
+#of{color:var(--goldl)}
+.bar{width:70%;height:6px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .12s}
 .row{padding:14px 0;border-top:1px solid var(--line)}
-.row b{display:block}
-.quote{font-size:20px;line-height:2;background:var(--sand);border-radius:12px;padding:14px 16px;margin:12px 0}
+.row b{display:block;color:var(--em2)}
+.quote{font-size:20px;line-height:2;background:var(--paper);border:1px solid var(--line);border-inline-start:4px solid var(--gold);border-radius:12px;padding:14px 16px;margin:12px 0}
 .src{color:var(--ink2);font-size:14px}
+.pts{padding-inline-start:22px;line-height:2}
 label{display:block;margin:12px 0 4px;font-weight:600}
-input[type=text]{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:6px;min-height:44px}
-canvas{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;margin:12px 0}
-.deed{font-size:22px;line-height:1.8;background:var(--sand);border-radius:12px;padding:18px 16px;margin:12px 0;text-align:center}
+input[type=text]{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;min-height:44px;background:var(--paper)}
+canvas{width:100%;height:auto;border:1px solid var(--line);border-radius:14px;margin:12px 0}
+.deed{font-size:22px;line-height:1.8;background:var(--paper);border:1px solid var(--gold);border-radius:16px;padding:20px 16px;margin:12px 0;text-align:center}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 footer{color:var(--ink2);font-size:14px;margin-top:32px;border-top:1px solid var(--line);padding-top:14px}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
+<header><h1>دقيقة خير</h1><p class="intro">دقيقة وحدة تكفي: سبّح، تعلّم شيئًا قصيرًا، أرسل دعوة لمن تحب، أو اعمل خيرًا اليوم.</p></header>
 <main>
-<h1>دقيقة خير</h1>
-<p class="intro">دقيقة وحدة تكفي: سبّح، تعلّم شيئًا قصيرًا، أرسل دعوة لمن تحب، أو اعمل خيرًا اليوم.</p>
 <nav aria-label="الأقسام">
  <a href="#/tasbih" data-t="tasbih">المسبحة</a>
  <a href="#/learn" data-t="learn">دقيقة علم</a>
@@ -90,7 +94,7 @@ footer{color:var(--ink2);font-size:14px;margin-top:32px;border-top:1px solid var
  <p class="src" id="deedmsg" role="status"></p>
 </section>
 
-<footer>بدون تسجيل ولا إعلانات. المسبحة واختياراتك تُحفظ على جهازك في هذا المتصفح فقط، ولا تُرسل لأي جهة. نصوص الأحاديث منقولة من كتب الحديث المذكورة، والأجر بيد الله وحده.<br><span id="offline"></span></footer>
+<footer>بدون تسجيل ولا إعلانات. المسبحة واختياراتك تُحفظ على جهازك في هذا المتصفح فقط، ولا تُرسل لأي جهة. نصوص الأحاديث منقولة من كتب الحديث المذكورة. الدروس العملية نصائح عامة مختصرة.<br><span id="offline"></span></footer>
 </main>
 <script>
 (function(){
@@ -114,18 +118,21 @@ $('reset').onclick=function(){if(!confirmReset){confirmReset=true;rt();return}S.
 
 /* ---------- learn ---------- */
 var L=[
- {t:'الذكر بعد الصلاة',q:'من سبّح الله في دبر كل صلاة ثلاثًا وثلاثين، وحمد الله ثلاثًا وثلاثين، وكبّر الله ثلاثًا وثلاثين، فتلك تسعة وتسعون، وقال تمام المائة: لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، غُفرت خطاياه وإن كانت مثل زبد البحر.',s:'رواه مسلم (597)',a:'بعد صلاتك القادمة: سبّح 33، احمد 33، كبّر 33 من المسبحة هنا.'},
- {t:'كلمتان خفيفتان',q:'كلمتان خفيفتان على اللسان، ثقيلتان في الميزان، حبيبتان إلى الرحمن: سبحان الله وبحمده، سبحان الله العظيم.',s:'رواه مسلم (2694)',a:'قلها 10 مرات الآن، وهي موجودة في المسبحة.'},
- {t:'سيد الاستغفار',q:'اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك عليّ، وأبوء لك بذنبي، فاغفر لي، فإنه لا يغفر الذنوب إلا أنت.',s:'رواه البخاري (6306)',a:'اقرأه مرة بتمهّل وبفهم المعنى، فهو اعتراف ودعاء.'},
- {t:'الكلمة الطيبة',q:'والكلمة الطيبة صدقة.',s:'متفق عليه',a:'قل اليوم كلمة طيبة لشخص واحد على الأقل.'},
- {t:'الدالّ على الخير',q:'من دلّ على خير فله مثل أجر فاعله.',s:'رواه مسلم (1893)',a:'علّم أحدًا شيئًا نافعًا أو دلّه على خير تعرفه.'}
+ {g:'ديني',t:'الذكر بعد الصلاة',q:'من سبّح الله في دبر كل صلاة ثلاثًا وثلاثين، وحمد الله ثلاثًا وثلاثين، وكبّر الله ثلاثًا وثلاثين، فتلك تسعة وتسعون، وقال تمام المائة: لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، غُفرت خطاياه وإن كانت مثل زبد البحر.',s:'رواه مسلم (597)',a:'بعد صلاتك القادمة: سبّح 33، احمد 33، كبّر 33 من المسبحة هنا.'},
+ {g:'ديني',t:'كلمتان خفيفتان',q:'كلمتان خفيفتان على اللسان، ثقيلتان في الميزان، حبيبتان إلى الرحمن: سبحان الله وبحمده، سبحان الله العظيم.',s:'رواه مسلم (2694)',a:'قلها 10 مرات الآن، وهي موجودة في المسبحة.'},
+ {g:'ديني',t:'سيد الاستغفار',q:'اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك عليّ، وأبوء لك بذنبي، فاغفر لي، فإنه لا يغفر الذنوب إلا أنت.',s:'رواه البخاري (6306)',a:'اقرأه مرة بتمهّل وبفهم المعنى، فهو اعتراف ودعاء.'},
+ {g:'ديني',t:'الكلمة الطيبة',q:'والكلمة الطيبة صدقة.',s:'متفق عليه',a:'قل اليوم كلمة طيبة لشخص واحد على الأقل.'},
+ {g:'ديني',t:'الدالّ على الخير',q:'من دلّ على خير فله مثل أجر فاعله.',s:'رواه مسلم (1893)',a:'علّم أحدًا شيئًا نافعًا أو دلّه على خير تعرفه.'},
+ {g:'عملي',t:'احمِ حسابك في دقيقة',b:['استخدم كلمة مرور طويلة ومختلفة لكل حساب مهم، خصوصًا البريد.','فعّل التحقق بخطوتين (رمز إضافي عند تسجيل الدخول) في البريد وفيسبوك وواتساب.','لا تعطِ رمز التحقق الذي يصلك لأي أحد، حتى لو قال إنه من الشركة أو صديق.','قبل أن تضغط رابطًا، اقرأ عنوان الموقع جيدًا. الرابط الغريب أو المستعجل علامة خطر.'],a:'افتح الآن بريدك الإلكتروني وفعّل التحقق بخطوتين إن لم يكن مفعّلًا.'},
+ {g:'عملي',t:'سيرة ذاتية من صفحة واحدة',b:['الاسم وطريقة التواصل (رقم وبريد) في أعلى الصفحة.','سطران عن نفسك وما تريد العمل فيه.','التعليم ثم الخبرات أو المشاريع، وكل بند بسطر واضح وبرقم إن وُجد (مثلًا: عدد الطلاب أو المبيعات).','المهارات الحقيقية فقط، واكتب مستواها بصدق.','احفظها بصيغة PDF قبل إرسالها.'],a:'اكتب مسودة من خمسة أسطر فقط: اسمك، تعليمك، مشروع واحد، مهارتان، رقمك.'},
+ {g:'عملي',t:'خمس جمل إنجليزية يوميًا',b:['Hello, my name is ... (مرحبًا، اسمي ...)','Could you help me, please? (هل تساعدني من فضلك؟)','I do not understand. (لا أفهم)','Could you repeat that, please? (هل تعيد ذلك من فضلك؟)','Thank you very much. (شكرًا جزيلًا)'],a:'قل كل جملة بصوت عالٍ ثلاث مرات، وغدًا أضف جملة واحدة جديدة.'}
 ];
 function learn(i){var v=$('v-learn');
  function shareBtn(u){return '<button type="button" class="btn" data-share="'+u+'">مشاركة رابط هذا الدرس</button>'}
- if(!i){var h='<h2>دقيقة علم</h2><p class="muted">درس قصير، تقرأه في دقيقة، وله رابط خاص تشاركه.</p>';
-  L.forEach(function(x,n){h+='<div class="row"><b>'+(n+1)+'. '+x.t+'</b><a class="btn" href="#/learn/'+(n+1)+'">افتح الدرس</a></div>'});v.innerHTML=h;return}
+ if(!i){var h='<h2>دقيقة علم</h2><p class="muted">دروس قصيرة تقرأها في دقيقة، ولكل درس رابط خاص.</p>';
+  var lg='';L.forEach(function(x,n){if(x.g!==lg){lg=x.g;h+='<h2>'+(lg==='عملي'?'مهارات عملية':'من السنة')+'</h2>'}h+='<div class="row"><b>'+(n+1)+'. '+x.t+'</b><a class="btn" href="#/learn/'+(n+1)+'">افتح الدرس</a></div>'});v.innerHTML=h;return}
  var x=L[i-1];if(!x){learn(0);return}
- v.innerHTML='<h2>'+x.t+'</h2><div class="quote">'+x.q+'</div><p class="src">'+x.s+'</p><p><b>طبّق اليوم:</b> '+x.a+'</p><div class="actions">'+(i<L.length?'<a class="btn primary" href="#/learn/'+(i+1)+'">الدرس التالي</a>':'')+'<a class="btn" href="#/learn">كل الدروس</a>'+shareBtn(location.href)+'</div><p class="src" id="lmsg" role="status"></p>';
+ v.innerHTML='<h2>'+x.t+'</h2>'+(x.b?'<ul class="pts">'+x.b.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>':'<div class="quote">'+x.q+'</div><p class="src">'+x.s+'</p>')+'<p><b>طبّق اليوم:</b> '+x.a+'</p><div class="actions">'+(i<L.length?'<a class="btn primary" href="#/learn/'+(i+1)+'">الدرس التالي</a>':'')+'<a class="btn" href="#/learn">كل الدروس</a>'+shareBtn(location.href)+'</div><p class="src" id="lmsg" role="status"></p>';
  var b=v.querySelector('[data-share]');if(b)b.onclick=function(){shareLink(location.href,'دقيقة خير: '+x.t,$('lmsg'))}}
 function shareLink(u,t,msg){if(navigator.share){navigator.share({title:t,url:u}).catch(function(){})}else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){msg.textContent='تم نسخ الرابط.'},function(){msg.textContent='انسخ الرابط من شريط العنوان.'})}else{msg.textContent='انسخ الرابط من شريط العنوان.'}}
 
@@ -135,11 +142,11 @@ var Dsrc=['(البقرة 201)','','','','',''];
 function duas(){var h=$('duas');h.innerHTML='';D.forEach(function(d,i){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=d.length>26?d.slice(0,24)+'…':d;b.setAttribute('aria-pressed',i===S.dua);b.onclick=function(){S.dua=i;save();duas();draw()};h.appendChild(b)})}
 function wrap(c,text,max){var w=text.split(' '),ls=[],l='';w.forEach(function(x){var t=l?l+' '+x:x;if(c.measureText(t).width>max&&l){ls.push(l);l=x}else l=t});if(l)ls.push(l);return ls}
 function draw(){var cv=$('cv'),c=cv.getContext('2d'),W=1080,H=1350;
- c.fillStyle='#f4efec';c.fillRect(0,0,W,H);c.fillStyle='#fff';c.fillRect(60,60,W-120,H-120);
- c.strokeStyle='#73a89a';c.lineWidth=6;c.strokeRect(90,90,W-180,H-180);
+ c.fillStyle='#0f5b4a';c.fillRect(0,0,W,H);c.fillStyle='#fbf6ea';c.fillRect(50,50,W-100,H-100);
+ c.strokeStyle='#b8923a';c.lineWidth=6;c.strokeRect(90,90,W-180,H-180);c.lineWidth=2;c.strokeRect(105,105,W-210,H-210);
  c.direction='rtl';c.textAlign='center';c.fillStyle='#251f21';
  var ff='"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif';
- c.font='500 54px '+ff;c.fillStyle='#4f8a7a';c.fillText('دعوة خير',W/2,220);
+ c.font='500 54px '+ff;c.fillStyle='#0f5b4a';c.fillText('دعوة خير',W/2,220);
  var y=360;c.fillStyle='#251f21';
  if(S.to){c.font='600 56px '+ff;c.fillText('إلى: '+S.to,W/2,y);y+=120}
  c.font='500 66px '+ff;var ls=wrap(c,D[S.dua],W-300);
