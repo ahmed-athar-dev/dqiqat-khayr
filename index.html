@@ -72,6 +72,7 @@ footer{color:var(--ink2);font-size:.85em;margin-top:32px;border-top:1px solid va
 nav.bottom{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--paper);border-top:2px solid var(--gold);z-index:50;padding-bottom:env(safe-area-inset-bottom)}
 nav.bottom a{flex:1;text-align:center;padding:8px 2px 10px;color:var(--ink2);text-decoration:none;font-size:.72em;line-height:1.4;min-height:52px}
 nav.bottom a .ic{display:block;font-size:1.5em}
+nav.bottom a svg{width:24px;height:24px;display:block;margin:1px auto 3px}
 nav.bottom a[aria-current=page]{color:var(--em);font-weight:700}
 html[data-theme=dark] nav.bottom a[aria-current=page]{color:var(--goldl)}
 .season{background:linear-gradient(160deg,var(--em),var(--em2));color:var(--cream);border-radius:14px;padding:12px 16px;margin:12px 0;border:1px solid var(--gold);text-align:center}
@@ -279,11 +280,11 @@ html[data-theme=dark] .stat b{color:var(--goldl)}
 </main>
 
 <nav class="bottom" aria-label="التنقل الرئيسي">
- <a href="#/home" data-t="home"><span class="ic">🏠</span>الرئيسية</a>
- <a href="#/tasbih" data-t="tasbih"><span class="ic">📿</span>المسبحة</a>
- <a href="#/adhkar" data-t="adhkar"><span class="ic">🤲</span>الأذكار</a>
- <a href="#/dua" data-t="dua"><span class="ic">🌙</span>الأدعية</a>
- <a href="#/more" data-t="more"><span class="ic">☰</span>المزيد</a>
+ <a href="#/home" data-t="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M10 20v-5h4v5"/></svg>الرئيسية</a>
+ <a href="#/tasbih" data-t="tasbih"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.5"/><circle cx="17.8" cy="7.6" r="1.5"/><circle cx="19.5" cy="13" r="1.5"/><circle cx="16.2" cy="17.6" r="1.5"/><circle cx="10.8" cy="18.3" r="1.5"/><circle cx="6.3" cy="15.2" r="1.5"/><circle cx="5.2" cy="10" r="1.5"/><circle cx="8.3" cy="5.8" r="1.5"/></svg>المسبحة</a>
+ <a href="#/adhkar" data-t="adhkar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 4.8 7 4.4 4 4.9v13c3-.5 6-.1 8 1.6 2-1.7 5-2.1 8-1.6v-13c-3-.5-6-.1-8 1.6z"/><path d="M12 6.5v13"/></svg>الأذكار</a>
+ <a href="#/dua" data-t="dua"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.5 14.2A7.4 7.4 0 1 1 9.8 5.5a5.9 5.9 0 0 0 8.7 8.7z"/><path d="M17.8 3.6l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg>الأدعية</a>
+ <a href="#/more" data-t="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>المزيد</a>
 </nav>
 
 <script src="data.js"></script>
